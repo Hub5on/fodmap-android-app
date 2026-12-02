@@ -113,26 +113,50 @@ public class MainActivity extends AppCompatActivity {
             add(results,row);gap(results,8);
         }
         if(count==0)add(results,text("Nie znaleziono pasujących produktów.",15,muted,false));
-        add(results,text(count+" pozycji · *W odpowiedniej porcji",12,muted,false));link(results,"Źródło: publiczny przewodnik Monash University",SOURCE);link(results,"Trzy etapy diety FODMAP","https://www.monashfodmap.com/ibs-central/diets/");
+        add(results,text(count+" pozycji · *W odpowiedniej porcji",12,muted,false));link(results,"Źródło: publiczny przewodnik Monash University",SOURCE);link(results,"Źródło: American College of Gastroenterology","https://gi.org/guidelines/low-fodmap-diet/");link(results,"Źródło: MedlinePlus","https://medlineplus.gov/ency/patientinstructions/000984.htm");link(results,"Lista zakupów Monash University","https://www.monashfodmap.com/blog/low-fodmap-shopping-list/");link(results,"Trzy etapy diety FODMAP","https://www.monashfodmap.com/ibs-central/diets/");
     }
     void showScan(){
         ScrollView s=scroll(body);LinearLayout l=vertical();s.addView(l);
-        add(l,text("Sprawdź produkt",23,ink,true));gap(l,8);add(l,text("Zeskanuj kod EAN/UPC albo wpisz go ręcznie. Sprawdzimy skład z Open Food Facts.",14,muted,false));gap(l,14);
-        add(l,button("Otwórz aparat",true,()->{ScanOptions o=new ScanOptions();o.setDesiredBarcodeFormats(ScanOptions.PRODUCT_CODE_TYPES);o.setPrompt("Umieść kod kreskowy w ramce");o.setBeepEnabled(false);o.setOrientationLocked(false);try{scanner.launch(o);}catch(Exception e){Toast.makeText(this,"Aparat niedostępny — wpisz kod ręcznie",Toast.LENGTH_LONG).show();}}));
+        add(l,text("Sprawdź produkt",23,ink,true));gap(l,8);add(l,text("Zeskanuj kod EAN/UPC albo wpisz go ręcznie. Sprawdzimy skład w Open Food Facts oraz zapasowo w USDA FoodData Central.",14,muted,false));gap(l,14);
+        add(l,button("Otwórz aparat",true,()->{ScanOptions o=new ScanOptions();o.setDesiredBarcodeFormats(ScanOptions.PRODUCT_CODE_TYPES);o.setPrompt("Umieść kod kreskowy w ramce");o.setBeepEnabled(false);o.setCaptureActivity(PortraitCaptureActivity.class);o.setOrientationLocked(true);try{scanner.launch(o);}catch(Exception e){Toast.makeText(this,"Aparat niedostępny — wpisz kod ręcznie",Toast.LENGTH_LONG).show();}}));
         gap(l,10);EditText code=field("Kod kreskowy",lastCode);code.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);add(l,code);gap(l,8);add(l,button("Sprawdź kod",false,()->{((InputMethodManager)getSystemService(INPUT_METHOD_SERVICE)).hideSoftInputFromWindow(code.getWindowToken(),0);lookup(code.getText().toString().trim());}));
+        gap(l,8);add(l,button("Przeanalizuj skład ręcznie",false,()->manualIngredients(code.getText().toString().trim())));
+        gap(l,6);link(l,"Ustawienia dodatkowej bazy USDA", "https://fdc.nal.usda.gov/api-guide/");
+        add(l,button("Klucz API USDA (opcjonalny)",false,()->configureUsda()));
         gap(l,16);
         if(loading){ProgressBar progress=new ProgressBar(this);l.addView(progress,new LinearLayout.LayoutParams(dp(38),dp(38)));add(l,text("Pobieranie produktu…",14,muted,false));}
         else if(lastProduct!=null) productCard(l,lastProduct);
         else if(!lastMessage.isEmpty()){LinearLayout p=panel();add(p,status(FodmapRules.Level.UNKNOWN));gap(p,8);add(p,text(lastMessage,15,ink,false));add(l,p);}
         gap(l,10);add(l,text("Wynik jest analizą ryzyka, nie pomiarem laboratoryjnym. Nie zastępuje indywidualnych zaleceń i nie ocenia alergii.",13,muted,false));
         link(l,"Jak czytać skład — Monash University",LABEL_SOURCE);link(l,"Dane i zdjęcia: Open Food Facts","https://world.openfoodfacts.org/");
+        link(l,"Dane zapasowe: USDA FoodData Central","https://fdc.nal.usda.gov/");
+    }
+    void configureUsda(){
+        EditText key=field("Klucz API USDA",getPreferences(MODE_PRIVATE).getString("usda_key","DEMO_KEY"));
+        key.setInputType(android.text.InputType.TYPE_CLASS_TEXT|android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD);
+        new AlertDialog.Builder(this).setTitle("FoodData Central").setMessage("Domyślny DEMO_KEY ma niski współdzielony limit. Własny bezpłatny klucz zwiększa limit. Pusty wpis wyłącza USDA. Klucz jest zapisany lokalnie.").setView(key)
+          .setPositiveButton("Zapisz",(d,w)->getPreferences(MODE_PRIVATE).edit().putString("usda_key",key.getText().toString().trim()).apply())
+          .setNeutralButton("Uzyskaj klucz",(d,w)->startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse("https://fdc.nal.usda.gov/api-key-signup/"))))
+          .setNegativeButton("Anuluj",null).show();
+    }
+    void manualIngredients(String code){
+        LinearLayout form=vertical();form.setPadding(dp(18),dp(8),dp(18),0);
+        EditText name=field("Nazwa produktu (opcjonalnie)",lastProduct==null?"":lastProduct.name);add(form,name);gap(form,8);
+        EditText ingredients=field("Przepisz pełny skład z etykiety",lastProduct==null?"":lastProduct.ingredients);
+        ingredients.setSingleLine(false);ingredients.setInputType(android.text.InputType.TYPE_CLASS_TEXT|android.text.InputType.TYPE_TEXT_FLAG_MULTI_LINE);ingredients.setMinLines(4);ingredients.setGravity(Gravity.TOP);add(form,ingredients);
+        new AlertDialog.Builder(this).setTitle("Analiza etykiety offline").setView(form).setPositiveButton("Analizuj",(d,w)->{
+            request++;loading=false;lastMessage="";FoodFacts.Product product=new FoodFacts.Product();
+            product.code=code;product.name=name.getText().toString().trim();if(product.name.isEmpty())product.name="Produkt z etykiety";
+            product.ingredients=ingredients.getText().toString().trim();product.source="Etykieta wpisana ręcznie";lastProduct=product;tab="scan";render();
+        }).setNegativeButton("Anuluj",null).show();
     }
     void lookup(String code){
         tab="scan";lastCode=code;lastProduct=null;lastMessage="";
         int token=++request;
         if(!code.matches("[0-9]{8}|[0-9]{12,14}")){loading=false;lastMessage="Wpisz prawidłowy kod: 8 lub 12–14 cyfr.";render();return;}
         loading=true;render();
-        worker.submit(()->{FoodFacts.Product product=null;String error="";try{product=FoodFacts.lookup(code);if(product==null)error="Nie znaleziono produktu w Open Food Facts. Sprawdź etykietę — nie można ocenić FODMAP.";}catch(Exception e){error="Nie udało się pobrać danych. Sprawdź połączenie i spróbuj ponownie.";}
+        final String usdaKey=getPreferences(MODE_PRIVATE).getString("usda_key","DEMO_KEY");
+        worker.submit(()->{FoodFacts.Product product=null;String error="";try{product=FoodFacts.lookup(code,usdaKey);if(product==null)error="Nie znaleziono produktu w dostępnych bazach. Wpisz skład z etykiety, aby ocenić ryzyko.";}catch(Exception e){error="Nie udało się pobrać danych z baz. Sprawdź połączenie, limit USDA lub wpisz skład ręcznie.";}
             final FoodFacts.Product result=product;final String message=error;runOnUiThread(()->{if(isDestroyed()||token!=request)return;loading=false;lastProduct=result;lastMessage=message;if(result!=null)saveHistory(result);if(tab.equals("scan")||tab.equals("history"))render();});});
     }
     void productCard(LinearLayout l,FoodFacts.Product p){
@@ -140,9 +164,9 @@ public class MainActivity extends AppCompatActivity {
         add(c,text(p.name,21,ink,true));add(c,text(p.brand+" · "+p.code,13,muted,false));gap(c,12);
         FodmapRules.Result assessment=FodmapRules.assess(p.ingredients,p.tags);add(c,status(assessment.level));gap(c,8);
         for(String reason:assessment.reasons){add(c,text("• "+reason,14,ink,false));gap(c,6);}
-        add(c,text("Skład z bazy",16,ink,true));gap(c,5);add(c,text(p.ingredients.isEmpty()?"Nie podano składu":p.ingredients,14,muted,false));gap(c,6);
-        link(c,"Sprawdź oryginalną kartę produktu","https://world.openfoodfacts.org/product/"+p.code);
-        add(c,text("Dane: Open Food Facts (ODbL); zdjęcie: CC BY-SA. Porównaj skład z opakowaniem.",11,muted,false));add(l,c);
+        add(c,text("Skład — "+p.source,16,ink,true));gap(c,5);add(c,text(p.ingredients.isEmpty()?"Nie podano składu":p.ingredients,14,muted,false));gap(c,6);
+        if(!p.sourceUrl.isEmpty()) link(c,"Sprawdź kartę źródłową",p.sourceUrl);
+        add(c,text(p.source.equals("Open Food Facts")?"Dane: Open Food Facts (ODbL); zdjęcie: CC BY-SA. Porównaj skład z opakowaniem.":"Dane: "+p.source+". Porównaj skład z opakowaniem.",11,muted,false));add(l,c);
     }
     void loadPhoto(ImageView view,String address){
         worker.submit(()->{HttpURLConnection conn=null;try{URL u=new URL(address);if(!u.getProtocol().equals("https")||!u.getHost().equals("images.openfoodfacts.org"))return;

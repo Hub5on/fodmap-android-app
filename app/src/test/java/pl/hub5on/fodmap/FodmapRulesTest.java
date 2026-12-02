@@ -10,4 +10,6 @@ public class FodmapRulesTest {
     @Test public void plainRice(){assertEquals(FodmapRules.Level.LOW,FodmapRules.assess("ryż 100%","en:rice").level);}
     @Test public void lactoseFreeStillCheck(){assertEquals(FodmapRules.Level.CAUTION,FodmapRules.assess("mleko bez laktozy","en:milk").level);}
     @Test public void tags(){assertEquals(FodmapRules.Level.HIGH,FodmapRules.assess("Zutaten: Gemüse","en:onion").level);}
+    @Test public void exactBarcode(){assertTrue(FoodFacts.sameGtin("0123456789012","123456789012"));assertFalse(FoodFacts.sameGtin("5901234567890","5901234567891"));assertFalse(FoodFacts.sameGtin("",""));}
+    @Test public void moreIngredients(){assertEquals(FodmapRules.Level.HIGH,FodmapRules.assess("kalafior, marchew","").level);assertEquals(FodmapRules.Level.CAUTION,FodmapRules.assess("migdały","").level);}
 }

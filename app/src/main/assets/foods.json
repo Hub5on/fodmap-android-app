@@ -509,5 +509,761 @@
     "icon": "🌱",
     "level": "HIGH",
     "description": "Fruktany; często dodawana jako błonnik prebiotyczny."
+  },
+  {
+    "name": "Kasza jaglana",
+    "category": "Zboża",
+    "icon": "🌾",
+    "level": "CAUTION",
+    "description": "Naturalna kasza; sprawdź wielkość porcji."
+  },
+  {
+    "name": "Kasza gryczana",
+    "category": "Zboża",
+    "icon": "🌾",
+    "level": "CAUTION",
+    "description": "Naturalna kasza; ocena zależna od porcji."
+  },
+  {
+    "name": "Polenta",
+    "category": "Zboża",
+    "icon": "🌽",
+    "level": "LOW",
+    "description": "Kasza kukurydziana bez dodatków, w odpowiedniej porcji."
+  },
+  {
+    "name": "Tortilla kukurydziana",
+    "category": "Zboża",
+    "icon": "🌮",
+    "level": "LOW",
+    "description": "Wybierz z kukurydzy, bez mąki pszennej i inuliny."
+  },
+  {
+    "name": "Popcorn",
+    "category": "Zboża",
+    "icon": "🍿",
+    "level": "LOW",
+    "description": "Naturalny, bez mieszanek przypraw."
+  },
+  {
+    "name": "Mąka ryżowa",
+    "category": "Zboża",
+    "icon": "🌾",
+    "level": "LOW",
+    "description": "Naturalna, bez dodatków."
+  },
+  {
+    "name": "Mąka kukurydziana",
+    "category": "Zboża",
+    "icon": "🌽",
+    "level": "LOW",
+    "description": "Naturalna, bez domieszek."
+  },
+  {
+    "name": "Skrobia ziemniaczana",
+    "category": "Zboża",
+    "icon": "🥔",
+    "level": "LOW",
+    "description": "Czysta skrobia, bez dodatków."
+  },
+  {
+    "name": "Kuskus pszenny",
+    "category": "Zboża",
+    "icon": "🌾",
+    "level": "HIGH",
+    "description": "Zawiera pszenne fruktany; ilość ma znaczenie."
+  },
+  {
+    "name": "Kasza jęczmienna",
+    "category": "Zboża",
+    "icon": "🌾",
+    "level": "HIGH",
+    "description": "Fruktany; porcja ma znaczenie."
+  },
+  {
+    "name": "Bulgur",
+    "category": "Zboża",
+    "icon": "🌾",
+    "level": "HIGH",
+    "description": "Przetworzona pszenica; uwzględnij porcję."
+  },
+  {
+    "name": "Mąka żytnia",
+    "category": "Zboża",
+    "icon": "🌾",
+    "level": "HIGH",
+    "description": "Źródło fruktanów."
+  },
+  {
+    "name": "Płatki kukurydziane",
+    "category": "Zboża",
+    "icon": "🥣",
+    "level": "CAUTION",
+    "description": "Sprawdź słodziki i dodatki; wybieraj prosty skład."
+  },
+  {
+    "name": "Pomidory",
+    "category": "Warzywa",
+    "icon": "🍅",
+    "level": "LOW",
+    "description": "Porcja i odmiana pomidora mają znaczenie."
+  },
+  {
+    "name": "Szpinak",
+    "category": "Warzywa",
+    "icon": "🥬",
+    "level": "LOW",
+    "description": "Naturalny, w odpowiedniej porcji."
+  },
+  {
+    "name": "Jarmuż",
+    "category": "Warzywa",
+    "icon": "🥬",
+    "level": "LOW",
+    "description": "W odpowiedniej porcji."
+  },
+  {
+    "name": "Szczypiorek",
+    "category": "Warzywa",
+    "icon": "🌿",
+    "level": "LOW",
+    "description": "Zielone liście; alternatywa dla cebuli."
+  },
+  {
+    "name": "Pak choi",
+    "category": "Warzywa",
+    "icon": "🥬",
+    "level": "LOW",
+    "description": "Kapusta chińska; w odpowiedniej porcji."
+  },
+  {
+    "name": "Rzodkiewka",
+    "category": "Warzywa",
+    "icon": "🌱",
+    "level": "LOW",
+    "description": "Naturalna, w odpowiedniej porcji."
+  },
+  {
+    "name": "Brokuł",
+    "category": "Warzywa",
+    "icon": "🥦",
+    "level": "CAUTION",
+    "description": "Różyczki i łodygi mają odmienny profil; ważna porcja."
+  },
+  {
+    "name": "Kalafior",
+    "category": "Warzywa",
+    "icon": "🥦",
+    "level": "HIGH",
+    "description": "Źródło mannitolu."
+  },
+  {
+    "name": "Brukselka",
+    "category": "Warzywa",
+    "icon": "🥬",
+    "level": "CAUTION",
+    "description": "Fruktany zależne od ilości."
+  },
+  {
+    "name": "Kapusta biała",
+    "category": "Warzywa",
+    "icon": "🥬",
+    "level": "CAUTION",
+    "description": "Odmiana i wielkość porcji zmieniają ocenę."
+  },
+  {
+    "name": "Kapusta kiszona",
+    "category": "Warzywa",
+    "icon": "🥬",
+    "level": "CAUTION",
+    "description": "Fermentacja zmienia zawartość FODMAP; mała porcja."
+  },
+  {
+    "name": "Dynia",
+    "category": "Warzywa",
+    "icon": "🎃",
+    "level": "CAUTION",
+    "description": "Zawartość zależy od odmiany i porcji."
+  },
+  {
+    "name": "Batat",
+    "category": "Warzywa",
+    "icon": "🍠",
+    "level": "CAUTION",
+    "description": "Mannitol w większych porcjach."
+  },
+  {
+    "name": "Burak",
+    "category": "Warzywa",
+    "icon": "🌱",
+    "level": "CAUTION",
+    "description": "Porcja i sposób przetworzenia mają znaczenie."
+  },
+  {
+    "name": "Karczoch",
+    "category": "Warzywa",
+    "icon": "🌱",
+    "level": "HIGH",
+    "description": "Fruktany; sposób przetworzenia ma znaczenie."
+  },
+  {
+    "name": "Boczniak",
+    "category": "Warzywa",
+    "icon": "🍄",
+    "level": "LOW",
+    "description": "Alternatywa dla pieczarek, w odpowiedniej porcji."
+  },
+  {
+    "name": "Oliwki",
+    "category": "Warzywa",
+    "icon": "🫒",
+    "level": "LOW",
+    "description": "Bez marynat z czosnkiem."
+  },
+  {
+    "name": "Kukurydza słodka",
+    "category": "Warzywa",
+    "icon": "🌽",
+    "level": "CAUTION",
+    "description": "Sorbitol i wielkość porcji."
+  },
+  {
+    "name": "Groszek cukrowy",
+    "category": "Warzywa",
+    "icon": "🫛",
+    "level": "HIGH",
+    "description": "Ryzyko większej zawartości FODMAP."
+  },
+  {
+    "name": "Winogrona",
+    "category": "Owoce",
+    "icon": "🍇",
+    "level": "CAUTION",
+    "description": "Zawartość cukrów zależy od porcji i odmiany."
+  },
+  {
+    "name": "Truskawki",
+    "category": "Owoce",
+    "icon": "🍓",
+    "level": "LOW",
+    "description": "W odpowiedniej porcji."
+  },
+  {
+    "name": "Maliny",
+    "category": "Owoce",
+    "icon": "🍓",
+    "level": "LOW",
+    "description": "W odpowiedniej porcji."
+  },
+  {
+    "name": "Jeżyny",
+    "category": "Owoce",
+    "icon": "🫐",
+    "level": "HIGH",
+    "description": "Sorbitol; mała porcja może mieć inną ocenę."
+  },
+  {
+    "name": "Cytryna",
+    "category": "Owoce",
+    "icon": "🍋",
+    "level": "LOW",
+    "description": "W typowej ilości używanej do potraw."
+  },
+  {
+    "name": "Limonka",
+    "category": "Owoce",
+    "icon": "🍋",
+    "level": "LOW",
+    "description": "W typowej ilości używanej do potraw."
+  },
+  {
+    "name": "Papaja",
+    "category": "Owoce",
+    "icon": "🍈",
+    "level": "LOW",
+    "description": "W odpowiedniej porcji."
+  },
+  {
+    "name": "Marakuja",
+    "category": "Owoce",
+    "icon": "🍈",
+    "level": "LOW",
+    "description": "W odpowiedniej porcji."
+  },
+  {
+    "name": "Melon kantalupa",
+    "category": "Owoce",
+    "icon": "🍈",
+    "level": "LOW",
+    "description": "W odpowiedniej porcji."
+  },
+  {
+    "name": "Morele",
+    "category": "Owoce",
+    "icon": "🍑",
+    "level": "HIGH",
+    "description": "Poliole; ważna porcja."
+  },
+  {
+    "name": "Nektarynka",
+    "category": "Owoce",
+    "icon": "🍑",
+    "level": "HIGH",
+    "description": "Poliole; ważna porcja."
+  },
+  {
+    "name": "Awokado",
+    "category": "Owoce",
+    "icon": "🥑",
+    "level": "CAUTION",
+    "description": "Zawiera poliole; wielkość porcji ma znaczenie."
+  },
+  {
+    "name": "Rodzynki",
+    "category": "Owoce",
+    "icon": "🍇",
+    "level": "CAUTION",
+    "description": "Suszone owoce mają skoncentrowane cukry."
+  },
+  {
+    "name": "Daktyle",
+    "category": "Owoce",
+    "icon": "🌴",
+    "level": "HIGH",
+    "description": "Suszone owoce; wielkość porcji."
+  },
+  {
+    "name": "Figi suszone",
+    "category": "Owoce",
+    "icon": "🌴",
+    "level": "HIGH",
+    "description": "Skoncentrowane FODMAP; porcja ma znaczenie."
+  },
+  {
+    "name": "Śliwki suszone",
+    "category": "Owoce",
+    "icon": "🟣",
+    "level": "HIGH",
+    "description": "Sorbitol i inne FODMAP."
+  },
+  {
+    "name": "Sok jabłkowy",
+    "category": "Napoje",
+    "icon": "🧃",
+    "level": "HIGH",
+    "description": "Nadmiar fruktozy i sorbitol."
+  },
+  {
+    "name": "Sok pomarańczowy",
+    "category": "Napoje",
+    "icon": "🧃",
+    "level": "CAUTION",
+    "description": "Wielkość porcji i ewentualne dodatki."
+  },
+  {
+    "name": "Woda",
+    "category": "Napoje",
+    "icon": "💧",
+    "level": "LOW",
+    "description": "Czysta woda bez słodzików."
+  },
+  {
+    "name": "Kawa czarna",
+    "category": "Napoje",
+    "icon": "☕",
+    "level": "LOW",
+    "description": "Bez mleka i słodzików; kofeina może nasilać objawy niezależnie od FODMAP."
+  },
+  {
+    "name": "Herbata miętowa",
+    "category": "Napoje",
+    "icon": "🍵",
+    "level": "LOW",
+    "description": "Czysty napar bez dodatków."
+  },
+  {
+    "name": "Napar z rumianku",
+    "category": "Napoje",
+    "icon": "🍵",
+    "level": "CAUTION",
+    "description": "Może zawierać FODMAP zależnie od naparu."
+  },
+  {
+    "name": "Mleko kozie",
+    "category": "Nabiał",
+    "icon": "🥛",
+    "level": "HIGH",
+    "description": "Zawiera laktozę."
+  },
+  {
+    "name": "Kefir",
+    "category": "Nabiał",
+    "icon": "🥛",
+    "level": "CAUTION",
+    "description": "Fermentacja nie gwarantuje braku laktozy."
+  },
+  {
+    "name": "Maślanka",
+    "category": "Nabiał",
+    "icon": "🥛",
+    "level": "CAUTION",
+    "description": "Sprawdź zawartość laktozy."
+  },
+  {
+    "name": "Twaróg",
+    "category": "Nabiał",
+    "icon": "🧀",
+    "level": "CAUTION",
+    "description": "Zawartość laktozy różni się zależnie od produktu i porcji."
+  },
+  {
+    "name": "Serek wiejski",
+    "category": "Nabiał",
+    "icon": "🧀",
+    "level": "CAUTION",
+    "description": "Wielkość porcji i zawartość laktozy."
+  },
+  {
+    "name": "Ricotta",
+    "category": "Nabiał",
+    "icon": "🧀",
+    "level": "CAUTION",
+    "description": "Laktoza; porcja ma znaczenie."
+  },
+  {
+    "name": "Parmezan",
+    "category": "Nabiał",
+    "icon": "🧀",
+    "level": "LOW",
+    "description": "Dojrzewający ser, zwykle bardzo mało laktozy."
+  },
+  {
+    "name": "Cheddar",
+    "category": "Nabiał",
+    "icon": "🧀",
+    "level": "LOW",
+    "description": "Dojrzewający ser; sprawdzaj dodatki."
+  },
+  {
+    "name": "Gouda",
+    "category": "Nabiał",
+    "icon": "🧀",
+    "level": "LOW",
+    "description": "Dojrzewający ser; sprawdzaj dodatki."
+  },
+  {
+    "name": "Mozzarella",
+    "category": "Nabiał",
+    "icon": "🧀",
+    "level": "CAUTION",
+    "description": "Laktoza i ilość zależą od produktu."
+  },
+  {
+    "name": "Napój migdałowy",
+    "category": "Nabiał",
+    "icon": "🥛",
+    "level": "CAUTION",
+    "description": "Wybierz bez inuliny; ilość i skład mają znaczenie."
+  },
+  {
+    "name": "Śmietana",
+    "category": "Nabiał",
+    "icon": "🥛",
+    "level": "CAUTION",
+    "description": "Laktoza; uwzględnij porcję."
+  },
+  {
+    "name": "Lody mleczne",
+    "category": "Nabiał",
+    "icon": "🍨",
+    "level": "HIGH",
+    "description": "Laktoza i możliwe dodatki."
+  },
+  {
+    "name": "Indyk",
+    "category": "Białko",
+    "icon": "🍗",
+    "level": "LOW",
+    "description": "Naturalne mięso bez marynat."
+  },
+  {
+    "name": "Jagnięcina",
+    "category": "Białko",
+    "icon": "🥩",
+    "level": "LOW",
+    "description": "Naturalne mięso bez dodatków."
+  },
+  {
+    "name": "Łosoś",
+    "category": "Białko",
+    "icon": "🐟",
+    "level": "LOW",
+    "description": "Bez marynaty i dodatków."
+  },
+  {
+    "name": "Dorsz",
+    "category": "Białko",
+    "icon": "🐟",
+    "level": "LOW",
+    "description": "Bez panierki i dodatków."
+  },
+  {
+    "name": "Tuńczyk w puszce",
+    "category": "Białko",
+    "icon": "🐟",
+    "level": "LOW",
+    "description": "W wodzie lub oleju, bez mieszanek przypraw."
+  },
+  {
+    "name": "Krewetki",
+    "category": "Białko",
+    "icon": "🍤",
+    "level": "LOW",
+    "description": "Naturalne, bez marynaty."
+  },
+  {
+    "name": "Tofu jedwabiste",
+    "category": "Białko",
+    "icon": "🌱",
+    "level": "CAUTION",
+    "description": "Więcej rozpuszczalnych GOS niż w twardym tofu; porcja."
+  },
+  {
+    "name": "Ciecierzyca w puszce",
+    "category": "Białko",
+    "icon": "🫘",
+    "level": "CAUTION",
+    "description": "Odsącz i opłucz; porcja jest istotna."
+  },
+  {
+    "name": "Ciecierzyca sucha",
+    "category": "Białko",
+    "icon": "🫘",
+    "level": "HIGH",
+    "description": "GOS; sposób obróbki ma znaczenie."
+  },
+  {
+    "name": "Soczewica konserwowa",
+    "category": "Białko",
+    "icon": "🫘",
+    "level": "CAUTION",
+    "description": "Odsącz i opłucz; porcja ma znaczenie."
+  },
+  {
+    "name": "Edamame",
+    "category": "Białko",
+    "icon": "🫛",
+    "level": "CAUTION",
+    "description": "Porcja ma znaczenie."
+  },
+  {
+    "name": "Migdały",
+    "category": "Orzechy",
+    "icon": "🌰",
+    "level": "CAUTION",
+    "description": "GOS zależne od porcji."
+  },
+  {
+    "name": "Orzechy brazylijskie",
+    "category": "Orzechy",
+    "icon": "🌰",
+    "level": "LOW",
+    "description": "W odpowiedniej porcji."
+  },
+  {
+    "name": "Orzechy pekan",
+    "category": "Orzechy",
+    "icon": "🌰",
+    "level": "LOW",
+    "description": "W odpowiedniej porcji."
+  },
+  {
+    "name": "Orzechy laskowe",
+    "category": "Orzechy",
+    "icon": "🌰",
+    "level": "CAUTION",
+    "description": "Wielkość porcji ma znaczenie."
+  },
+  {
+    "name": "Nasiona chia",
+    "category": "Orzechy",
+    "icon": "🌱",
+    "level": "LOW",
+    "description": "W odpowiedniej porcji."
+  },
+  {
+    "name": "Siemię lniane",
+    "category": "Orzechy",
+    "icon": "🌱",
+    "level": "LOW",
+    "description": "W odpowiedniej porcji."
+  },
+  {
+    "name": "Sezam",
+    "category": "Orzechy",
+    "icon": "🌱",
+    "level": "LOW",
+    "description": "W odpowiedniej porcji."
+  },
+  {
+    "name": "Pestki słonecznika",
+    "category": "Orzechy",
+    "icon": "🌻",
+    "level": "LOW",
+    "description": "W odpowiedniej porcji."
+  },
+  {
+    "name": "Masło orzechowe",
+    "category": "Orzechy",
+    "icon": "🥜",
+    "level": "LOW",
+    "description": "Z orzeszków ziemnych, bez inuliny i polioli."
+  },
+  {
+    "name": "Oliwa z oliwek",
+    "category": "Dodatki",
+    "icon": "🫒",
+    "level": "LOW",
+    "description": "Czysty tłuszcz nie zawiera FODMAP."
+  },
+  {
+    "name": "Olej rzepakowy",
+    "category": "Dodatki",
+    "icon": "🫗",
+    "level": "LOW",
+    "description": "Czysty tłuszcz nie zawiera FODMAP."
+  },
+  {
+    "name": "Olej aromatyzowany czosnkiem",
+    "category": "Dodatki",
+    "icon": "🫗",
+    "level": "CAUTION",
+    "description": "Czysty przefiltrowany olej może być low FODMAP; bez kawałków czosnku i wodnych dodatków."
+  },
+  {
+    "name": "Musztarda",
+    "category": "Dodatki",
+    "icon": "🫙",
+    "level": "CAUTION",
+    "description": "Sprawdź skład: miód, cebula i czosnek."
+  },
+  {
+    "name": "Majonez",
+    "category": "Dodatki",
+    "icon": "🫙",
+    "level": "CAUTION",
+    "description": "Prosty skład zwykle ma niskie ryzyko; sprawdź dodatki."
+  },
+  {
+    "name": "Sos sojowy",
+    "category": "Dodatki",
+    "icon": "🫙",
+    "level": "CAUTION",
+    "description": "Porcja i skład mają znaczenie."
+  },
+  {
+    "name": "Ketchup",
+    "category": "Dodatki",
+    "icon": "🍅",
+    "level": "CAUTION",
+    "description": "Sprawdź cebulę, czosnek i słodziki."
+  },
+  {
+    "name": "Ocet",
+    "category": "Dodatki",
+    "icon": "🫙",
+    "level": "LOW",
+    "description": "W typowych ilościach kulinarnych; bez dodatków."
+  },
+  {
+    "name": "Sól",
+    "category": "Dodatki",
+    "icon": "🧂",
+    "level": "LOW",
+    "description": "Czysta sól nie zawiera FODMAP."
+  },
+  {
+    "name": "Pieprz",
+    "category": "Dodatki",
+    "icon": "🌶️",
+    "level": "LOW",
+    "description": "Czysta przyprawa, w typowej ilości."
+  },
+  {
+    "name": "Bazylia",
+    "category": "Dodatki",
+    "icon": "🌿",
+    "level": "LOW",
+    "description": "Zioło w typowej ilości kulinarnej."
+  },
+  {
+    "name": "Oregano",
+    "category": "Dodatki",
+    "icon": "🌿",
+    "level": "LOW",
+    "description": "Zioło w typowej ilości kulinarnej."
+  },
+  {
+    "name": "Pietruszka natka",
+    "category": "Dodatki",
+    "icon": "🌿",
+    "level": "LOW",
+    "description": "W typowej ilości kulinarnej."
+  },
+  {
+    "name": "Koperek",
+    "category": "Dodatki",
+    "icon": "🌿",
+    "level": "LOW",
+    "description": "W typowej ilości kulinarnej."
+  },
+  {
+    "name": "Maltitol E965",
+    "category": "Dodatki",
+    "icon": "🍬",
+    "level": "HIGH",
+    "description": "Poliol."
+  },
+  {
+    "name": "Izomalt E953",
+    "category": "Dodatki",
+    "icon": "🍬",
+    "level": "HIGH",
+    "description": "Poliol."
+  },
+  {
+    "name": "Laktitol E966",
+    "category": "Dodatki",
+    "icon": "🍬",
+    "level": "HIGH",
+    "description": "Poliol."
+  },
+  {
+    "name": "Erytrytol E968",
+    "category": "Dodatki",
+    "icon": "🍬",
+    "level": "CAUTION",
+    "description": "Odmiennie wchłaniany poliol; może wpływać na objawy."
+  },
+  {
+    "name": "Syrop z agawy",
+    "category": "Dodatki",
+    "icon": "🍯",
+    "level": "HIGH",
+    "description": "Źródło nadmiaru fruktozy."
+  },
+  {
+    "name": "Gumy bez cukru",
+    "category": "Dodatki",
+    "icon": "🍬",
+    "level": "CAUTION",
+    "description": "Sprawdź słodziki, szczególnie poliole."
+  },
+  {
+    "name": "Baton proteinowy",
+    "category": "Dodatki",
+    "icon": "🍫",
+    "level": "CAUTION",
+    "description": "Często zawiera inulinę, poliole lub składniki mleczne."
   }
 ]
