@@ -24,7 +24,7 @@ public final class FodmapRules {
     public static Result assess(String ingredients, String tags) {
         List<String> high=new ArrayList<>(), caution=new ArrayList<>();
         if (ingredients == null || ingredients.trim().isEmpty())
-            return new Result(Level.UNKNOWN,List.of("Brak listy składników. Sprawdź etykietę."));
+            return new Result(Level.UNKNOWN,java.util.Collections.singletonList("Brak listy składników. Sprawdź etykietę."));
         String s=normalize(ingredients+" "+(tags == null ? "" : tags));
         if (has(s,"cebul[a-z]*|onion[s]?|czos[nk][a-z]*|garlic|ail|oignon[s]?|knoblauch|zwiebel[n]?"))
             high.add("Cebula lub czosnek — fruktany (sprawdź formę, np. olej aromatyzowany).");
@@ -51,7 +51,7 @@ public final class FodmapRules {
         // Only a narrow whitelist of exact, single ingredient declarations.
         String exact=normalize(ingredients);
         if (exact.matches("(?:100 ?)?(?:ryz|rice|sol|salt|woda|water|cukier|sugar|jaja|eggs)(?: 100)?"))
-            return new Result(Level.LOW,List.of("Prosty, deklarowany skład o niskim ryzyku FODMAP. Sprawdź zgodność z etykietą."));
-        return new Result(Level.UNKNOWN,List.of("Nie wykryto znanych składników ryzyka, ale to nie potwierdza niskiej zawartości FODMAP."));
+            return new Result(Level.LOW,java.util.Collections.singletonList("Prosty, deklarowany skład o niskim ryzyku FODMAP. Sprawdź zgodność z etykietą."));
+        return new Result(Level.UNKNOWN,java.util.Collections.singletonList("Nie wykryto znanych składników ryzyka, ale to nie potwierdza niskiej zawartości FODMAP."));
     }
 }
