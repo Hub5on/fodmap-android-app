@@ -34,6 +34,7 @@ public class MainActivity extends AppCompatActivity {
     private LinearLayout root, body, results;
     private String tab="catalog", filter="ALL", category="Wszystkie", query="";
     private final List<Food> foods=new ArrayList<>();
+    private String ingredientQuery="", ingredientGroup="Wszystkie", ingredientRisk="ALL";
     private final ExecutorService worker=Executors.newFixedThreadPool(2);
     private int request=0;
     private FoodFacts.Product lastProduct;
@@ -80,10 +81,10 @@ public class MainActivity extends AppCompatActivity {
         add(header,text("FODMAP",29,Color.WHITE,true));add(header,text("Twój przewodnik po żywności",14,Color.rgb(205,230,215),false));add(root,header);
         body=vertical();body.setPadding(dp(15),dp(14),dp(15),0);root.addView(body,new LinearLayout.LayoutParams(-1,0,1));
         LinearLayout nav=horizontal();nav.setPadding(dp(9),dp(8),dp(9),dp(8));nav.setBackgroundColor(bg);
-        String[] tabs={"catalog","scan","history"}, names={"Katalog","Skaner","Historia"};
-        for(int i=0;i<tabs.length;i++){String key=tabs[i];TextView b=button(names[i],tab.equals(key),()->{tab=key;render();});LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,-2,1);lp.setMargins(dp(3),0,dp(3),0);nav.addView(b,lp);}
+        String[] tabs={"catalog","ingredients","scan","history"}, names={"Katalog","Składniki","Skaner","Historia"};
+        for(int i=0;i<tabs.length;i++){String key=tabs[i];TextView b=button(names[i],tab.equals(key),()->{tab=key;render();});b.setTextSize(12);b.setPadding(dp(3),dp(13),dp(3),dp(13));LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,-2,1);lp.setMargins(dp(2),0,dp(2),0);nav.addView(b,lp);}
         add(root,nav);
-        if(tab.equals("catalog")) showCatalog();else if(tab.equals("scan")) showScan();else showHistory();
+        if(tab.equals("catalog")) showCatalog();else if(tab.equals("ingredients")) showIngredients();else if(tab.equals("scan")) showScan();else showHistory();
     }
     ScrollView scroll(LinearLayout parent){ScrollView s=new ScrollView(this);s.setFillViewport(false);parent.addView(s,new LinearLayout.LayoutParams(-1,0,1));return s;}
     EditText field(String hint,String value){EditText e=new EditText(this);e.setSingleLine(true);e.setTextSize(15);e.setTextColor(ink);e.setHintTextColor(muted);e.setPadding(dp(14),dp(12),dp(14),dp(12));e.setBackground(shape(card,border,12));e.setHint(hint);e.setText(value);return e;}
@@ -114,6 +115,35 @@ public class MainActivity extends AppCompatActivity {
         }
         if(count==0)add(results,text("Nie znaleziono pasujących produktów.",15,muted,false));
         add(results,text(count+" pozycji · *W odpowiedniej porcji",12,muted,false));link(results,"Źródło: publiczny przewodnik Monash University",SOURCE);link(results,"Źródło: American College of Gastroenterology","https://gi.org/guidelines/low-fodmap-diet/");link(results,"Źródło: MedlinePlus","https://medlineplus.gov/ency/patientinstructions/000984.htm");link(results,"Lista zakupów Monash University","https://www.monashfodmap.com/blog/low-fodmap-shopping-list/");link(results,"Trzy etapy diety FODMAP","https://www.monashfodmap.com/ibs-central/diets/");
+    }
+    void showIngredients(){
+        add(body,text("Składniki i dodatki",23,ink,true));gap(body,6);
+        add(body,text("Szukaj po nazwie, numerze E lub grupie. Ocena dotyczy ryzyka FODMAP, a nie potwierdzonej osobistej nietolerancji.",13,muted,false));gap(body,10);
+        EditText search=field("Np. E420, ksylitol, inulina…",ingredientQuery);add(body,search);gap(body,6);
+        ArrayList<String> groups=new ArrayList<>();groups.add("Wszystkie");for(IngredientCatalog.Entry e:IngredientCatalog.ALL)if(!groups.contains(e.group))groups.add(e.group);
+        Spinner group=new Spinner(this);ArrayAdapter<String> ga=new ArrayAdapter<>(this,android.R.layout.simple_spinner_item,groups);ga.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);group.setAdapter(ga);group.setSelection(Math.max(0,groups.indexOf(ingredientGroup)));add(body,group);
+        String[] riskKeys={"ALL","HIGH","CAUTION","LOW"};String[] riskNames={"Wszystkie poziomy","Wysokie ryzyko","Ostrożnie","Niskie ryzyko składnika"};
+        Spinner risk=new Spinner(this);ArrayAdapter<String> ra=new ArrayAdapter<>(this,android.R.layout.simple_spinner_item,riskNames);ra.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);risk.setAdapter(ra);risk.setSelection(Math.max(0,Arrays.asList(riskKeys).indexOf(ingredientRisk)));add(body,risk);
+        ScrollView s=scroll(body);LinearLayout rows=vertical();s.addView(rows);
+        Runnable refresh=()->populateIngredients(rows);
+        group.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener(){public void onItemSelected(AdapterView<?> a,View v,int pos,long id){ingredientGroup=groups.get(pos);refresh.run();}public void onNothingSelected(AdapterView<?> a){}});
+        risk.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener(){public void onItemSelected(AdapterView<?> a,View v,int pos,long id){ingredientRisk=riskKeys[pos];refresh.run();}public void onNothingSelected(AdapterView<?> a){}});
+        search.addTextChangedListener(new TextWatcher(){public void beforeTextChanged(CharSequence s,int start,int count,int after){}public void onTextChanged(CharSequence s,int start,int before,int count){ingredientQuery=s.toString();refresh.run();}public void afterTextChanged(Editable e){}});
+        refresh.run();
+    }
+    void populateIngredients(LinearLayout rows){
+        rows.removeAllViews();int count=0;String q=FodmapRules.normalize(ingredientQuery).replaceAll("e +([0-9])","e$1");
+        for(IngredientCatalog.Entry e:IngredientCatalog.ALL){
+            if(!ingredientGroup.equals("Wszystkie")&&!ingredientGroup.equals(e.group))continue;
+            if(!ingredientRisk.equals("ALL")&&!ingredientRisk.equals(e.level.name()))continue;
+            if(!FodmapRules.normalize(e.name+" "+e.group+" "+e.aliases+" "+e.description).contains(q))continue;
+            count++;LinearLayout c=panel();add(c,text(e.name,17,ink,true));add(c,text(e.group+" · "+e.aliases,12,muted,false));gap(c,7);add(c,status(e.level));gap(c,6);add(c,text(e.description,14,ink,false));add(rows,c);gap(rows,8);
+        }
+        if(count==0)add(rows,text("Nie znaleziono składnika.",15,muted,false));
+        add(rows,text(count+" pozycji · ryzyko zależy od ilości i tolerancji",12,muted,false));
+        link(rows,"Monash University — dodatki spożywcze","https://www.monashfodmap.com/blog/food-additives-and-fodmaps/");
+        link(rows,"Monash University — czytanie etykiet",LABEL_SOURCE);
+        link(rows,"Monash University — słodziki","https://www.monashfodmap.com/blog/sweeteners-and-low-fodmap-diet/");
     }
     void showScan(){
         ScrollView s=scroll(body);LinearLayout l=vertical();s.addView(l);

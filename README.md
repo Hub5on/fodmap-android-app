@@ -3,6 +3,7 @@
 Polskojęzyczny przewodnik low FODMAP z katalogiem offline i skanerem kodów kreskowych.
 
 ## Funkcje
+- 61 wpisów w katalogu składników (offline), wyszukiwarka nazw PL/EN i numerów E, filtry grup i ryzyka; jedna wspólna baza reguł z analizą składu. Źródła: [Monash — dodatki](https://www.monashfodmap.com/blog/food-additives-and-fodmaps/), [etykiety](https://www.monashfodmap.com/blog/update-label-reading/), [słodziki](https://www.monashfodmap.com/blog/sweeteners-and-low-fodmap-diet/). Wpisy niskiego ryzyka nie gwarantują bezpieczeństwa całego produktu.
 - 181 pozycji katalogu, wyszukiwanie, kategorie, filtry, ilustracje i opisy.
 - Skanowanie EAN/UPC kamerą w pionie (ZXing) i ręczne wpisywanie kodu.
 - Open Food Facts API v2: nazwa, marka, zdjęcie i skład produktu. Zapasowo USDA FoodData Central (dokładne dopasowanie GTIN, domyślny DEMO_KEY z ograniczonym limitem; własny bezpłatny klucz można wpisać w aplikacji).
